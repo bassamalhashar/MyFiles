@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl" border ="1">
+<head dir="rtl">
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" dir='rtl'>
+   <title>
+   كل مايهم المخلص الجمركي في الجمارك اليمنية
+   </title>
+   <style dir="rtl">  
+     img { 
+     vertical-align: middle; 
+     border-style: none; 
+     }        
+     
+     body{
+  font: 15px/1.5 Arial, Helvetica,sans-serif;
+  padding:0;
+  margin:0;
+  background-color:#988;
+}
+/* .button_1{
+  height:38px;
+  background:#e8491d;
+  border:1;
+  padding-left: 20px;
+  padding-right:20px;
+  color:#ffffff;
+} */
+    .tabs {
+  position: relative;
+  
+  width: 500px;
+  margin: 2px 0;
+  
+}
+.tab {
+  float: right;
+}
+.tab label {
+  background: #d9534f; 
+  padding: 15px; 
+  border: 1px solid #999;
+  cursor: pointer;
+  margin-left: 0px; 
+  font-color:red; 
+}
+
+.tab input[type=radio] {
+  display: none;   
+}
+
+input[type=radio]:checked ~ label {
+  background: #fff;
+  border-bottom: 0px solid white;
+}
+input[type=radio]:checked ~ label ~ .tab-content {
+  display: block;
+}
+
+   </style>
+</head>
+ <b style="color: rgb(0,0,128)" ><h2>التخليص عن بعد في الجمارك اليمنية<img src="images/Yem.png" width="40px"/></h2> </b>
+    <div class="tabs">                 
+  <div class="tab">
+       <input type="radio" name="gende" id="Y" checked="true" onchange="selct()"/>
+   <label for="Y" style="color: blue"><b> معرفة الرسوم  
+  </b>
+   </label>
+  </div>
+  <div class="tab">
+    <input type="radio" name="gende" id="N" onchange="selct()" selected="true"/>   
+   <label for="N" style="color: blue"> <b>الاقرارات الجمركية 
+  </b> </label>
+   </div>
+   <!-- <div class="tab">
+    <input type="radio" name="gende" id="A" onchange="selct()"/>   
+   <label for="A" style="color: blue"> <b>إدارة الحساب 
+ </b>  </label>
+   </div> -->
+  <div class="tab">
+    <input type="radio" name="gende" id="B" onchange="selct()"/>   
+   <label for="B" style="color: blue"> <b>حول الموقع  
+ </b>  </label>
+   </div> 
+<br/>
+
+</div>    
+<p style="float: right">
+    
+    
+  <label type ="text"id="nam"></label>
+  <label id="b1">
+<a href="#" onclick="chngin()">
+    <b> تسجيل الدخول</b></a> |</label>
+<label id="bed" hidden>
+<a href="#" onclick="chngedit()">
+    <b> إدارة الحساب</b></a> |</label>    
+    <label id="b2" hidden>
+  <a href="#" onclick="chngout()">
+    <b> تسجيل الخروج</b></a> |</label>
+    <label id="b3">
+  <a href="#" onclick="chngnew()">
+      <b> حساب جديد</b></a> |</label>
+    <label id="b4">
+  <a href="#" onclick="setting()">
+      <b> الاعدادت</b></a> |</label>   
+ <a  onclick="Abut()"><b> &#8505;
+ </b></a>
+ </p>
+ <br />
+   <form id="newuser"style="text-align:center"hidden>
+<!--  <p >مستخدم جديد </p>   -->
+  <input id="namenew" type="text" placeholder=" اسم المستخدم..." required style="width:300px">  
+ <input id="emailnew" type="email" placeholder=" الايميل او رقم الهاتف..." required style="width:300px">
+ <input id="passnew1" type="password" placeholder=" كلمة السر..." required style="width:260px">
+<img src="images\viewno.png" id="idnew1" style="width :35px; height:25px;" onclick="viewpass('passnew1','idnew1')" />
+  <input id="passnew2" type="password" placeholder="اعادة كلمة السر..." required style="width:260px">
+  <img src="images\viewno.png" id="idnew2" style="width :35px; height:25px;" onclick="viewpass('passnew2','idnew2')" />
+  <br/>
+  <input type ="checkbox" id ="yes" onchange="check()">لقد قرأت الشروط واوافق عليها
+  <br/>
+  <input type ="button" value ="تسجيل"style="width:300px" disabled id="btnnew" onclick="adduser()"><br/>
+<!--   <a href="#" onclick="chang()"> تسجيل الدخول</a> -->
+   </form>
+<form id="enteruser" style="text-align:center" hidden>
+<!--  <p>تسجيل الدخول</p>     --> 
+  <input id="nameenter" type="text" placeholder=" اسم المستخدم..." required style="width:300px">  
+ <input id="passenter" type="password" placeholder=" كلمة السر..." required style="width:260px">
+<img src="images\viewyes.png" id="identer" style="width :35px; height:25px;" onclick="viewpass('passenter','identer')" />
+ <br/>
+<input id="btn1" type ="button" value ="تسجيل الدخول"style="width:300px" onclick="fillpass()">
+<input id="btn2" type ="button" value ="تأكيد الحساب"style="width:300px" onclick="editxx()"hidden> 
+ </form>
+ <form id="edituser"style="text-align:center"hidden>
+
+  <input id="nameedit" type="text" placeholder=" اسم المستخدم..." required style="width:300px" oninput="edittex()" disabled>  
+ <input id="emailedit" type="email" placeholder=" الايميل او رقم الهاتف..." required style="width:300px" oninput="edittex()" >
+ <input id="passedit1" type="password" placeholder=" كلمة السر..." required style="width:260px" oninput="edittex()">
+ <img src="images\viewyes.png" id="ided1" style="width :35px; height:25px;" onclick="viewpass('passedit1','ided1')" /> 
+  <input id="passedit2" type="password" placeholder="اعادة كلمة السر..." required style="width:260px" oninput="edittex()">
+ <img src="images\viewyes.png" id="ided2" style="width :35px; height:25px;" onclick="viewpass('passedit2','ided2')" />
+  <br/>
+  <input id="btnedit" type ="button" value ="حفظ التعديل"style="width:300px" onclick="editusers()" disabled>
+  
+   </form>
+   <!--<button onclick="btn()"> &#9776;</button> -->
+   </header>
+    <br />
+<body id ="ttt" onload="fillxx()" >
+   
+  <iframe id ="f1" style="width:1000px; height:3000px" src="xx3.html" onclick="clearfrm()"></iframe>   
+  <iframe id ="f2" style="width:1000px; height:3000px" src="Ascyda.html" hidden onclick="clearfrm()"></iframe>  
+
+  <form id ="f4" style="width:1000px; height:3000px" hidden><p style="text-align: center"><br/><h2 style="text-align:center"> تصميم وبرمجة المهندس : <br/>  بسام عبدالله احمد الحشار <br/> 774490877</h2></p></form>          
+  <script >
+      
+//---------------------------------------------
+function viewpass(id1,id2){
+//document.getElementById(id2).style+="background-color: #bbb";
+ if(document.getElementById(id1).type=="text"){
+  document.getElementById(id1).type= "password";
+  document.getElementById(id2).src= "images/viewyes.png";  
+ }
+ else{
+ document.getElementById(id1).type= "text";
+ document.getElementById(id2).src= "images/viewno.png";  
+ }
+}   
+//---------------------------------------------
+var edt=0;   
+var enteryes=0;
+function edittex() {
+  edt=1;  
+ document.getElementById("btnedit").disabled = false;
+}
+function editusers() {
+    if (edt==1){
+        if(document.getElementById("emailedit").value!=""){
+        if( document.getElementById("passedit1").value == document.getElementById("passedit2").value){
+          
+      }    
+     else{alert("كلمة المرور غير متطابقة...");} 
+     }
+     else{alert("يجب تعبئة جميع البيانات...");}
+    }
+}
+//---------------------------------------------
+function check(){
+ if(document.getElementById("yes").checked== true){
+  document.getElementById("btnnew").disabled= false ;  
+ }
+ else{
+  document.getElementById("btnnew").disabled= true  ;   
+ }
+}
+//_____________________________________________
+function chngin(){
+document.getElementById("btn1").hidden= false;  
+document.getElementById("btn2").hidden= true;  
+if(document.getElementById("enteruser").hidden== true){
+document.getElementById("enteruser").hidden= false;                document.getElementById("newuser").hidden= true; 
+document.getElementById("edituser").hidden= true;    
+//document.getElementById("bed").hidden= false;    
+
+} 
+else {
+  clearfrm();
+document.getElementById("bed").hidden= true;   
+}       
+   }            
+//---------------------------------------------
+function chngout(){      
+  usernum=0;
+  activename=0;
+  activepass=0;
+  activeemial=0;
+  alert ("تم تسجيل الخروج") ;  
+ document.getElementById("b2").hidden =true;
+ document.getElementById("b1").hidden =false;
+ document.getElementById("b3").hidden =false;
+ document.getElementById("nam").innerHTML="" ;
+ document.getElementById("nameenter").value="";
+ document.getElementById("passenter").value="";
+document.getElementById("bed").hidden= true;  
+   clearfrm();
+   }     
+//---------------------------------------------
+function chngnew(){      
+ if(document.getElementById("newuser").hidden== true){
+document.getElementById("enteruser").hidden= true;                document.getElementById("newuser").hidden= false; 
+document.getElementById("edituser").hidden= true;    
+} 
+else {
+  clearfrm();
+ }       
+}  
+//---------------------------------------------
+function chngedit(){
+if(enteryes == 0){
+document.getElementById("nameenter").value=activename;
+document.getElementById("btn1").hidden= true;  
+document.getElementById("btn2").hidden= false;  
+document.getElementById("passenter").value="";
+if(document.getElementById("enteruser").hidden== true){
+
+document.getElementById("enteruser").hidden= false;  
+document.getElementById("btnedit").disabled = true;              document.getElementById("newuser").hidden= true; 
+document.getElementById("edituser").hidden= true;   
+}
+else {
+  clearfrm();
+ }      
+ }
+else if(enteryes == 1) {
+if(document.getElementById("edituser").hidden== true) {
+document.getElementById("enteruser").hidden= true;                document.getElementById("newuser").hidden= true; 
+document.getElementById("edituser").hidden= false;    
+} 
+else {
+  clearfrm();
+ }    
+}
+
+    
+}
+//---------------------------------------------
+function editxx(){  
+
+var u =document.getElementById("nameenter").value.toUpperCase();
+ var p =document.getElementById("passenter").value;     
+if (u!="" && p!="" && u==activename.toUpperCase() && p==activepass ){
+enteryes=1;
+ document.getElementById("nameedit").value= activename.toUpperCase();  
+  document.getElementById("passedit1").value= activepass;  
+ document.getElementById("passedit2").value= activepass;  
+ document.getElementById("emailedit").value= activeemial;  if(document.getElementById("edituser").hidden== true){
+document.getElementById("enteruser").hidden= true;                document.getElementById("newuser").hidden= true; 
+document.getElementById("edituser").hidden= false;    
+} 
+else {
+  clearfrm();
+}       
+} 
+   }                                      
+//---------------------------------------------
+  function clearfrm(){
+     document.getElementById("enteruser").hidden= true;                document.getElementById("newuser").hidden= true; 
+document.getElementById("edituser").hidden= true;       
+  }
+//---------------------------------------------
+var yy=0;
+ function selct(){
+ 
+ document.getElementById("enteruser").hidden= true;                document.getElementById("newuser").hidden= true; 
+document.getElementById("edituser").hidden= true;      
+ if(document.getElementById("Y").checked==true){
+   document.getElementById("f1").hidden =false;
+   document.getElementById("f2").hidden =true;  
+ //  document.getElementById("f3").hidden =true;  
+   document.getElementById("f4").hidden =true; 
+    }
+ else if(document.getElementById("N").checked==true){
+  document.getElementById("f2").hidden =false;
+  document.getElementById("f1").hidden =true;
+ // document.getElementById("f3").hidden =true;  
+   document.getElementById("f4").hidden =true;   
+ }
+ /* else if(document.getElementById("A").checked==true){
+  document.getElementById("f2").hidden =true;
+  document.getElementById("f1").hidden =true;
+//  document.getElementById("f3").hidden =false;  
+   document.getElementById("f4").hidden =true;   
+ } */
+ else if(document.getElementById("B").checked==true){
+  document.getElementById("f2").hidden =true;
+  document.getElementById("f1").hidden =true;
+//  document.getElementById("f3").hidden =true;
+   document.getElementById("f4").hidden =false;   
+ }
+  clearfrm(); 
+  } 
+//---------------------------------------------
+  function Abut() {
+  clearfrm(); 
+     alert("تصميم وبرمجة المهندس /" + "\n" +" بسام عبدالله احمد الحشار " +"\n"+"774490877");
+   
+       }
+//---------------------------------------------
+var username=[];
+var userpass=[];
+var useremial=[];
+var usernum=0;
+var activename=0;
+var activepass=0;
+var activeemial=0;
+var allpass="";
+//-----------------
+function getpass(){
+document.getElementById("pass").value="";
+allpass="";
+   var f="DBText/Users";    
+   var rawFile = new XMLHttpRequest();
+       rawFile.open("GET",f, true);
+   rawFile.onreadystatechange =function(){ 
+   if (rawFile.readyState === 4) { 
+   allpass = rawFile.responseText; document.getElementById("pass").value=rawFile.responseText;
+                } 
+         } 
+        rawFile.send(null);                        
+}   
+//---------------------------------------------
+var numrows =0;
+function fillpass(){
+var st = allpass.split('\n');     
+ numrows = st.length; 
+  var j=0;
+ var u =document.getElementById("nameenter").value.toUpperCase();
+ var p =document.getElementById("passenter").value; 
+ for(var i=0;i<numrows;i++){
+     var col = st[i].split(',');
+     username[i]=col[0].toUpperCase();
+     userpass[i]=col[1];
+     useremial[i]=col[2];
+    if(u!="" && p!="" && u==username[i] && p==userpass[i]){
+    usernum=Number(i+1);
+    activename=username[i].toUpperCase();
+    activepass=userpass[i];
+    activeemial=useremial[i]; 
+    alert ("تم تسجيل الدخول") ;  
+  document.getElementById("b1").hidden =true;
+  document.getElementById("b2").hidden =false;
+  document.getElementById("b3").hidden =true;
+  document.getElementById("bed").hidden= false;     document.getElementById("nam").innerHTML=username[i];              
+document.getElementById("enteruser").hidden= true;   
+if(document.getElementById("btn2").hidden== false){
+    enteryes=1;
+}               
+    break;
+        }
+   else if(i==numrows-1){
+    alert ("خطأ في تسجيل الدخول...") ;     
+   }
+ } 
+}
+//---------------------------------------------
+function fillxx(){
+  getpass();
+  //fillpass();
+}
+//---------------------------------------------
+function adduser(){
+//alert (numrows);
+var st = allpass.split('\n');     
+ numrows = st.length; 
+var chknm=0;
+var chkeml=0;
+ var u= document.getElementById("namenew").value.toUpperCase();
+ var p1=
+document.getElementById("passnew1").value; 
+ var p2= document.getElementById("passnew2").value; 
+ var e= document.getElementById("emailnew").value;
+ if(u!="" && p1!="" && p2!="" && e!=""){
+ if(p1==p2){
+  if(numrows>0){
+  for(var i=0;i<numrows;i++){
+  var col = st[i].split(',');
+  //alert(i) ;
+     username[i]=col[0].toUpperCase();
+     userpass[i]=col[1];
+     useremial[i]=col[2];
+    if(u == username[i]){
+      chknm=1;  
+    }
+    if(i=Number(numrows-1)){
+      if(chknm==0){
+         // alert ("تم اضافة حساب جديد ...")
+     allpass+="\n"+u+","+p1+","+e;
+     
+          document.getElementById("nameenter").value=u;
+document.getElementById("passenter").value=p2; 
+document.getElementById("btn1").click();
+      clearfrm();
+      break;
+     } 
+      else
+      {alert("اسم المستخدم موجود مسبقاً ...");}
+    }    
+     }   
+ } 
+  }
+  else{alert("كلمة المرور غير متطابقة ...");}
+ }
+ else{alert("يجب تعبئة البيانات كاملة ...");} 
+}//
+//---------------------------------------------
+
+     </script> 
+</body>
+<footer>
+<h5>© 2023 - جميع الحقوق محفوظة </h5>
+<a href="#"><h5> المهندس/ بسام عبدالله الحشار 774490877</h5></a>
+<textarea id ="pass" hidden></textarea>
+</footer>
+ </html>
+      
+         
+       
